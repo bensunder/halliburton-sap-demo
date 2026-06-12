@@ -1,0 +1,9 @@
+name: SAP-AP-Anomaly-Detection-Agent
+model: claude-sonnet-4-6
+version: 5
+description: Autonomous SAP AP Audit Agent for Halliburton
+tools:
+  - get_invoice
+  - get_vendor
+  - get_po
+  - create_incident

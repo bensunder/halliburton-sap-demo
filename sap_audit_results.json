@@ -1,0 +1,70 @@
+{
+  "audit_summary": {
+    "supplier": "BikeTRSupply Inc | USSU-TRL07 | Company 1710",
+    "total_invoices_reviewed": 7,
+    "total_invoices_flagged": 5,
+    "critical_flags": 2,
+    "high_flags": 3,
+    "total_amount_under_review": 226750.88
+  },
+  "flagged_invoices": [
+    {
+      "invoice_id": "5100004635",
+      "amount": 200000.0,
+      "flags": [
+        "LARGE_DOLLAR_AMOUNT",
+        "ROUND_NUMBER",
+        "HIGH_VALUE_THRESHOLD_EXCEEDED"
+      ],
+      "risk_level": "CRITICAL",
+      "explanation": "Invoice amount of $200,000.00 is a perfectly round number and significantly exceeds standard high-value thresholds. Round-number large payments are a classic indicator of potential fraud, fictitious invoicing, or unauthorized approval bypass. PO reference 4500063660 must be validated to confirm goods or services were actually received and that the PO value aligns with this invoice amount.",
+      "recommendation": "Immediate escalation required. Verify PO 4500063660 exists and is fully approved. Confirm three-way match (PO, GR, Invoice). Obtain secondary authorization from finance leadership. Validate that goods/services valued at $200,000 were legitimately received. Cross-check against budget allocations for Company 1710."
+    },
+    {
+      "invoice_id": "5100004586",
+      "amount": 16525.08,
+      "flags": [
+        "INVALID_PO_REFERENCE",
+        "TEST_REFERENCE_DETECTED",
+        "POTENTIAL_FICTITIOUS_INVOICE"
+      ],
+      "risk_level": "CRITICAL",
+      "explanation": "The PO reference field contains the value 'TEST', which is not a valid SAP purchase order number. This is a strong indicator of a fictitious invoice, a test transaction that was incorrectly posted to a live production environment, or a manually entered invoice designed to bypass standard PO-based controls. An amount of $16,525.08 with no legitimate PO backing represents a serious control failure.",
+      "recommendation": "Place immediate payment block on this invoice. Investigate whether this was a test transaction posted to production in error or a fraudulent submission. If a test transaction, reverse immediately and conduct root cause analysis on system access controls. If no valid PO can be associated, reject and initiate vendor inquiry. Report to internal audit and IT security teams."
+    },
+    {
+      "invoice_id": "5100004636",
+      "amount": 408.6,
+      "flags": [
+        "DUPLICATE_INVOICE_SUSPECTED",
+        "SAME_PO_SAME_AMOUNT_SAME_DATE"
+      ],
+      "risk_level": "HIGH",
+      "explanation": "Invoice 5100004636 ($408.60, PO 4500063669, dated 2026-06-10) is an exact duplicate of invoice 5100004634 ($408.60, PO 4500063669, dated 2026-06-10). Both invoices share identical amount, PO reference, and invoice date. Paying both would result in a duplicate payment of $408.60 to BikeTRSupply Inc.",
+      "recommendation": "Block payment on one of the two invoices (5100004636 or 5100004634) pending duplicate review. Confirm with procurement whether two separate deliveries occurred under PO 4500063669 on the same date justifying two identical charges. If no supporting GR documentation exists for both, reject the duplicate and request vendor credit memo if already paid."
+    },
+    {
+      "invoice_id": "5100004634",
+      "amount": 408.6,
+      "flags": [
+        "DUPLICATE_INVOICE_SUSPECTED",
+        "SAME_PO_SAME_AMOUNT_SAME_DATE"
+      ],
+      "risk_level": "HIGH",
+      "explanation": "Invoice 5100004634 ($408.60, PO 4500063669, dated 2026-06-10) is an exact duplicate of invoice 5100004636 ($408.60, PO 4500063669, dated 2026-06-10). Both invoices share identical amount, PO reference, and invoice date. This duplicate pair presents a clear duplicate payment risk.",
+      "recommendation": "Block payment on one of the two invoices pending duplicate review. Perform three-way match validation for PO 4500063669 to confirm how many legitimate line items or deliveries exist. If only one delivery is confirmed, reject the second invoice and document findings. Review AP entry controls to determine how both invoices were entered without system duplicate detection."
+    },
+    {
+      "invoice_id": "5100004589",
+      "amount": 4500.0,
+      "flags": [
+        "ROUND_NUMBER",
+        "RECURRING_FIXED_AMOUNT",
+        "POTENTIAL_SPLIT_INVOICE_OR_RECURRING_SCHEME"
+      ],
+      "risk_level": "HIGH",
+      "explanation": "Invoice 5100004589 ($4,500.00, dated 2026-06-09) matches the exact same round dollar amount as invoice 5100004452 ($4,500.00, dated 2026-06-01) submitted by the same supplier within the same month. While the PO references differ (20260609-040-01 vs 20260601-040-21), the recurring identical round-dollar pattern warrants scrutiny for potential split invoicing to stay under approval thresholds or a recurring fictitious charge scheme. Note: invoice 5100004487 also carries $408.60 matching the duplicate pair above, suggesting a pattern of repeated amounts across this supplier.",
+      "recommendation": "Review both $4,500.00 invoices (5100004589 and 5100004452) together. Validate that both PO references are legitimate and approved. Confirm distinct deliverables or services were rendered for each. Check if $4,500.00 is below a specific approval authority threshold that could indicate intentional split invoicing. Expand review to all BikeTRSupply Inc invoices in the trailing 90 days for pattern analysis."
+    }
+  ]
+}
